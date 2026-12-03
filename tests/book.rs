@@ -38,7 +38,7 @@ fn the_book_loads_its_chapters_in_order() {
             "02-tree",
             "03-css",
             "04-selectors",
-            "09-formats"
+            "05-formats"
         ]
     );
     assert_eq!(book.chapters[0].title, "Start");
@@ -64,7 +64,14 @@ fn every_sample_runs_and_every_chapter_shows_its_samples() {
 fn the_samples_print_what_the_text_says() {
     let by = |name: &str| (SAMPLES.iter().find(|s| s.name == name).unwrap().run)();
     assert_eq!(by("pipeline"), "h1 box: x=8 y=8 width=304 height=38.4");
-    assert!(by("tree").starts_with("html > head > body > p > h2 > table > tbody > tr > td"));
+    let tree = by("tree");
+    let lines: Vec<&str> = tree.lines().collect();
+    // The paragraph is closed before the heading: `h2` is its sibling, and
+    // the table gets a body.
+    let at = |name: &str| lines.iter().position(|l| l.trim() == name).unwrap();
+    let indent = |i: usize| lines[i].len() - lines[i].trim_start().len();
+    assert_eq!(indent(at("p")), indent(at("h2")));
+    assert!(indent(at("tbody")) > indent(at("table")));
     assert!(by("css").contains("font-size: 24px"));
     assert!(by("selectors").contains("li:has(ul)      -> [\"a\"]"));
     assert!(by("selectors").contains("[\"b\", \"c\"]"));
@@ -150,6 +157,10 @@ fn the_static_pages_are_plain_links() {
     let page = book.page(1, Scheme::Light, true);
     assert!(page.contains("href=\"03-css.html\""));
     assert!(!page.contains("hx-get=\"/ch/"));
+    // Nothing in a static page could answer the theme button, so it is absent
+    // and so is the marker that would pin the scheme.
+    assert!(!page.contains("hx-get"));
+    assert!(!page.contains("id=\"scheme\""));
 }
 
 #[test]

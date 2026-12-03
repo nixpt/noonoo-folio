@@ -28,6 +28,5 @@ without a window, which is how the tests in this repository check the book.
 
 Use the list on the left, or the links at the bottom of a page, to move between
 chapters. In the window each link is an `hx-get` request answered from memory
-by the book itself, and the new chapter replaces the page in place; see the
-interaction chapter once it exists. The same chapters are also written out as
+by the book itself, and the new chapter replaces the page in place. The same chapters are also written out as
 plain static pages with `folio build`.

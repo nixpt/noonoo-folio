@@ -10,8 +10,9 @@ is a Markdown file with a small front matter block.
 
 {{sample:formats}}
 
-Each parser is a separate crate with no dependencies, so a program that only
-needs one pays for one. TOML and INI can be turned into the same JSON value
+Each parser is a separate crate and none uses a third-party dependency. Some
+build on the shared `noonoo-parse` helpers or on each other (TOML and INI on the
+JSON value, XML on the DOM), so a program pays only for the crates it names. TOML and INI can be turned into the same JSON value
 the JSON parser produces, which is how the tree dump and the configuration
 files of the tools in this family share one shape.
 

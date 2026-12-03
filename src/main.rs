@@ -9,7 +9,7 @@
 use std::path::Path;
 use std::process::ExitCode;
 
-use noonoo_folio::{Book, FONTS, Scheme};
+use noonoo_folio::{Book, FONT_LICENCE, FONTS, Scheme};
 
 fn main() -> ExitCode {
     match run() {
@@ -63,6 +63,7 @@ fn build(book: &Book, dir: &Path) -> Result<(), String> {
             std::fs::write(dir.join("index.html"), &page).map_err(io)?;
         }
     }
+    std::fs::write(dir.join("fonts").join("OFL.txt"), FONT_LICENCE).map_err(io)?;
     for (name, bytes) in FONTS {
         std::fs::write(dir.join("fonts").join(name), bytes).map_err(io)?;
     }

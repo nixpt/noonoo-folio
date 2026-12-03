@@ -30,8 +30,11 @@ const SOURCES: &[(&str, &str)] = &[
     ("02-tree", include_str!("../chapters/02-tree.md")),
     ("03-css", include_str!("../chapters/03-css.md")),
     ("04-selectors", include_str!("../chapters/04-selectors.md")),
-    ("09-formats", include_str!("../chapters/09-formats.md")),
+    ("05-formats", include_str!("../chapters/05-formats.md")),
 ];
+
+/// The licence the fonts come under, written next to them in the static build.
+pub const FONT_LICENCE: &str = include_str!("../fonts/OFL.txt");
 
 /// The fonts the book carries: file name and bytes.
 pub const FONTS: &[(&str, &[u8])] = &[
@@ -234,11 +237,24 @@ impl Book {
     /// A full page for chapter `i`. With `plain`, links are ordinary
     /// `<a href>`s to the other static pages; without it they carry `hx-get`
     /// as well, for the reader.
+    ///
+    /// The plain pages have no theme button and no scheme marker: nothing
+    /// there could answer the button, and without the marker `color-scheme:
+    /// light dark` follows the reader's own preference.
     pub fn page(&self, i: usize, scheme: Scheme, plain: bool) -> String {
+        let (button, marker) = if plain {
+            (String::new(), String::new())
+        } else {
+            (
+                "<button class=\"theme\" id=\"theme\" hx-get=\"/theme\" hx-target=\"#scheme\" hx-swap=\"outerHTML\">Light / dark</button>"
+                    .to_string(),
+                scheme_marker(scheme),
+            )
+        };
         format!(
             "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>{title} - {book}</title><style>{style}</style></head><body>\
              <header class=\"bar\"><div><span class=\"name\">{book}</span><span class=\"tag\">{sub}</span></div>\
-             <button class=\"theme\" id=\"theme\" hx-get=\"/theme\" hx-target=\"#scheme\" hx-swap=\"outerHTML\">Light / dark</button></header>\
+             {button}</header>\
              <div id=\"app\">{toc}<main id=\"page\">{page}</main></div>{scheme}</body></html>",
             title = escape(&self.chapters[i].title),
             book = escape(&self.title),
@@ -246,7 +262,7 @@ impl Book {
             style = STYLE,
             toc = self.toc(i, plain),
             page = self.fragment(i, plain),
-            scheme = scheme_marker(scheme),
+            scheme = marker,
         )
     }
 }

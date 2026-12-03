@@ -3,10 +3,10 @@ title: CSS
 ---
 # CSS
 
-Style is computed by `noonoo-style`: the cascade, custom properties, the math
-functions, `@media`, viewport units, `@font-face` and gradients. The page you
-are reading uses most of them. Its colours come from custom properties and
-`light-dark()`, and the toggle in the corner flips `color-scheme`.
+Style is computed by `noonoo-style` from the rules `noonoo-css` parses. The
+page you are reading uses custom properties with `var()`, `light-dark()`,
+`color-scheme`, `:has()`, one `@media (max-width)` rule and `@font-face`; the
+sample below adds `calc()`. The toggle in the corner flips `color-scheme`.
 
 {{sample:css}}
 
