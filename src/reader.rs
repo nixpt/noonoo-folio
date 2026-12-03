@@ -10,7 +10,7 @@
 use std::sync::mpsc::{Receiver, channel};
 
 use noonoo_dom::NodeId;
-use noonoo_engine::Engine;
+use noonoo_engine::{Engine, FontData};
 use noonoo_events::{Event, EventPhase, Propagation};
 use noonoo_geometry::{Rect, Size};
 use noonoo_hx::Hx;
@@ -23,19 +23,20 @@ use winit::event_loop::{ActiveEventLoop, EventLoop};
 use winit::keyboard::{Key, NamedKey};
 use winit::window::WindowId;
 
-use crate::{Book, BookFetcher, FONTS, Scheme};
+use crate::{Book, BookFetcher, Scheme, engine_for};
 
-/// The faces the book carries, as a set the window can measure and draw with.
-fn font_set() -> Result<&'static FontSet<'static>, Box<dyn std::error::Error>> {
-    let mut faces: Vec<&'static Font> = Vec::new();
-    for (name, bytes) in FONTS {
-        let font = Font::parse(bytes).map_err(|e| format!("{name}: {e:?}"))?;
-        faces.push(Box::leak(Box::new(font)));
-    }
+/// The faces `@font-face` loaded into `engine`, as a set the window can
+/// measure and draw with.
+fn font_set(engine: &Engine) -> Result<&'static FontSet<'static>, Box<dyn std::error::Error>> {
     let mut set = FontSet::new();
-    set.add("Folio Sans", 400, false, faces[0]);
-    set.add("Folio Sans", 700, false, faces[1]);
-    set.add("Folio Mono", 400, false, faces[2]);
+    for face in engine.loaded_fonts() {
+        let FontData::Bytes(bytes) = &face.data else {
+            continue;
+        };
+        let font = Font::parse(bytes).map_err(|e| format!("{}: {e:?}", face.family))?;
+        let font: &'static Font = Box::leak(Box::new(font));
+        set.add(face.family.clone(), face.weight, face.italic, font);
+    }
     set.set_generic("sans-serif", ["Folio Sans"]);
     set.set_generic("monospace", ["Folio Mono"]);
     Ok(Box::leak(Box::new(set)))
@@ -51,7 +52,8 @@ impl Reader {
     fn new(book: &'static Book) -> Result<Self, Box<dyn std::error::Error>> {
         let size = Size::new(1000.0, 720.0);
         let mut host = Host::new(size);
-        let page = Engine::from_html(&book.page(0, Scheme::Light, false));
+        let page = engine_for(&book.page(0, Scheme::Light, false));
+        let fonts = font_set(&page)?;
         host.add_content(page, Rect::new(0.0, 0.0, size.width, size.height));
 
         let (send, clicks) = channel();
@@ -66,7 +68,7 @@ impl Reader {
                 Propagation::Continue
             },
         )
-        .with_fonts(font_set()?)
+        .with_fonts(fonts)
         .with_resize_hook(|host, size| {
             for layer in host.layers_mut() {
                 layer.rect.width = size.width;

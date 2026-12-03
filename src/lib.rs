@@ -9,8 +9,10 @@
 use std::cell::Cell;
 use std::fmt::Write as _;
 
+use noonoo_engine::Engine;
 use noonoo_hx::{Fetcher, HxError, Request, Response};
 use noonoo_json::Json;
+use noonoo_net::{Completion, LoadError, Loader};
 
 pub mod samples;
 
@@ -46,6 +48,35 @@ pub const FONTS: &[(&str, &[u8])] = &[
         include_bytes!("../fonts/FolioSansMono-Regular.ttf"),
     ),
 ];
+
+/// Serves the book's own fonts to the engine's loader: `@font-face` in
+/// `style.css` names `fonts/<file>`, and this answers from the bytes in the
+/// binary, so the same declaration works in the reader and in a browser.
+pub struct FontLoader;
+
+impl Loader for FontLoader {
+    fn start(&self, request: noonoo_net::Request, completion: Completion) {
+        let name = request.url.rsplit('/').next().unwrap_or_default();
+        completion.complete(match FONTS.iter().find(|(file, _)| *file == name) {
+            Some((_, bytes)) => Ok(bytes.to_vec()),
+            None => Err(LoadError::Io(format!("no font {name}"))),
+        });
+    }
+}
+
+/// An engine over `html` with the `@font-face` fonts of the page loaded.
+pub fn engine_for(html: &str) -> Engine {
+    let mut engine = Engine::from_html(html);
+    engine.set_base_url("http://folio/");
+    engine.set_loader(FontLoader);
+    engine.load_resources();
+    for _ in 0..8 {
+        if engine.poll_resources() {
+            engine.load_resources();
+        }
+    }
+    engine
+}
 
 /// One chapter.
 #[derive(Clone, Debug)]

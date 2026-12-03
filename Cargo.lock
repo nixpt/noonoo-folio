@@ -1346,7 +1346,7 @@ dependencies = [
 [[package]]
 name = "noonoo-a11y"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-dom",
  "noonoo-geometry",
@@ -1357,7 +1357,7 @@ dependencies = [
 [[package]]
 name = "noonoo-accesskit"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "accesskit",
  "noonoo-a11y",
@@ -1366,7 +1366,7 @@ dependencies = [
 [[package]]
 name = "noonoo-caison"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-json",
  "noonoo-parse",
@@ -1375,7 +1375,7 @@ dependencies = [
 [[package]]
 name = "noonoo-css"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-parse",
 ]
@@ -1383,17 +1383,17 @@ dependencies = [
 [[package]]
 name = "noonoo-csv"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 
 [[package]]
 name = "noonoo-dom"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 
 [[package]]
 name = "noonoo-engine"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-css",
  "noonoo-dom",
@@ -1403,12 +1403,13 @@ dependencies = [
  "noonoo-net",
  "noonoo-paint",
  "noonoo-style",
+ "noonoo-ttf",
 ]
 
 [[package]]
 name = "noonoo-events"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-dom",
 ]
@@ -1430,6 +1431,7 @@ dependencies = [
  "noonoo-json",
  "noonoo-layout",
  "noonoo-markdown",
+ "noonoo-net",
  "noonoo-query",
  "noonoo-shell",
  "noonoo-style",
@@ -1444,12 +1446,12 @@ dependencies = [
 [[package]]
 name = "noonoo-geometry"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 
 [[package]]
 name = "noonoo-headless"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-a11y",
  "noonoo-dom",
@@ -1463,7 +1465,7 @@ dependencies = [
 [[package]]
 name = "noonoo-html"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-dom",
  "noonoo-parse",
@@ -1472,7 +1474,7 @@ dependencies = [
 [[package]]
 name = "noonoo-hx"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-dom",
  "noonoo-events",
@@ -1484,7 +1486,7 @@ dependencies = [
 [[package]]
 name = "noonoo-ini"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-json",
 ]
@@ -1492,7 +1494,7 @@ dependencies = [
 [[package]]
 name = "noonoo-json"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-parse",
 ]
@@ -1500,7 +1502,7 @@ dependencies = [
 [[package]]
 name = "noonoo-layout"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-css",
  "noonoo-dom",
@@ -1512,17 +1514,17 @@ dependencies = [
 [[package]]
 name = "noonoo-markdown"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 
 [[package]]
 name = "noonoo-net"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 
 [[package]]
 name = "noonoo-paint"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-css",
  "noonoo-dom",
@@ -1536,12 +1538,12 @@ dependencies = [
 [[package]]
 name = "noonoo-parse"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 
 [[package]]
 name = "noonoo-query"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-dom",
  "noonoo-parse",
@@ -1551,7 +1553,7 @@ dependencies = [
 [[package]]
 name = "noonoo-selectors"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-css",
  "noonoo-parse",
@@ -1560,7 +1562,7 @@ dependencies = [
 [[package]]
 name = "noonoo-shell"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-a11y",
  "noonoo-dom",
@@ -1575,7 +1577,7 @@ dependencies = [
 [[package]]
 name = "noonoo-style"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-css",
  "noonoo-dom",
@@ -1587,12 +1589,12 @@ dependencies = [
 [[package]]
 name = "noonoo-text"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 
 [[package]]
 name = "noonoo-toml"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-json",
  "noonoo-parse",
@@ -1601,7 +1603,7 @@ dependencies = [
 [[package]]
 name = "noonoo-ttf"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-geometry",
  "noonoo-paint",
@@ -1612,7 +1614,7 @@ dependencies = [
 [[package]]
 name = "noonoo-vello"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "gif",
  "image-webp",
@@ -1628,7 +1630,7 @@ dependencies = [
 [[package]]
 name = "noonoo-winit"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "accesskit",
  "accesskit_unix",
@@ -1652,7 +1654,7 @@ dependencies = [
 [[package]]
 name = "noonoo-xml"
 version = "0.21.0"
-source = "git+https://github.com/nixpt/noonoo?rev=825b49020972116e7e09db30b0cefb194bf1d456#825b49020972116e7e09db30b0cefb194bf1d456"
+source = "git+https://github.com/nixpt/noonoo?rev=734a5c5744cb79d300c60b187acc9485b3a96135#734a5c5744cb79d300c60b187acc9485b3a96135"
 dependencies = [
  "noonoo-dom",
  "noonoo-parse",

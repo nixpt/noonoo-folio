@@ -151,3 +151,23 @@ fn the_static_pages_are_plain_links() {
     assert!(page.contains("href=\"03-css.html\""));
     assert!(!page.contains("hx-get=\"/ch/"));
 }
+
+#[test]
+fn the_fonts_come_in_through_font_face_and_the_loader() {
+    let book = Book::load().unwrap();
+    let engine = noonoo_folio::engine_for(&book.page(0, Scheme::Light, false));
+    let mut faces: Vec<(String, u16)> = engine
+        .loaded_fonts()
+        .iter()
+        .map(|f| (f.family.clone(), f.weight))
+        .collect();
+    faces.sort();
+    assert_eq!(
+        faces,
+        [
+            ("Folio Mono".to_owned(), 400),
+            ("Folio Sans".to_owned(), 400),
+            ("Folio Sans".to_owned(), 700)
+        ]
+    );
+}
