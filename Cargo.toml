@@ -1,0 +1,49 @@
+[package]
+name = "noonoo-folio"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+description = "Folio: a guidebook for noonoo, made with noonoo"
+repository = "https://github.com/nixpt/noonoo-folio"
+publish = false
+default-run = "folio"
+
+[[bin]]
+name = "folio"
+path = "src/main.rs"
+
+[features]
+default = ["reader"]
+# The live reader window (winit + GPU). Everything else, including the static
+# build and the tests, works without it.
+reader = ["dep:noonoo-winit", "dep:noonoo-shell", "dep:noonoo-ttf", "dep:winit"]
+
+# TODO: switch every noonoo dependency to the crates.io release (0.21) once it
+# is published; until then they are pinned to one commit of noonoo main.
+[dependencies]
+noonoo-dom = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-html = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-engine = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-markdown = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-toml = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-json = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-ini = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-csv = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-caison = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-xml = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-query = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-net = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-hx = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-headless = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-geometry = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-layout = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-style = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-winit = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135", optional = true }
+noonoo-shell = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135", optional = true }
+noonoo-events = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+noonoo-ttf = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135", optional = true }
+noonoo-text = { git = "https://github.com/nixpt/noonoo", rev = "734a5c5744cb79d300c60b187acc9485b3a96135" }
+winit = { version = "=0.31.0-beta.2", optional = true }
+
+[dev-dependencies]

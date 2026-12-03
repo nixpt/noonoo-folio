@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  book:
+    name: build, test, clippy, fmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: fmt
+        run: cargo fmt --all -- --check
+      - name: clippy (with the reader window)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: test (no window, no GPU)
+        run: cargo test --no-default-features
+      - name: build the static pages
+        run: cargo run --no-default-features -- build book
+      - uses: actions/upload-artifact@v4
+        with:
+          name: folio-static-pages
+          path: book

@@ -1,0 +1,9 @@
+title = "Folio"
+subtitle = "A guidebook for noonoo, made with noonoo"
+chapters = [
+  "01-start",
+  "02-tree",
+  "03-css",
+  "04-selectors",
+  "05-formats",
+]
